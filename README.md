@@ -1,17 +1,19 @@
-# soal2_profil_app
+# Latihan FCM Firebase
 
-A new Flutter project.
+Nama : Bayu Laksmana
+kelas : TI SE SH 24
+Nim : 1124160070
 
-## Getting Started
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/7321d8f4-e87a-42ec-bdd4-325a3835eb05" />
 
-This project is a starting point for a Flutter application.
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/79528509-688e-4a72-a84c-52d6b3993ef9" />
 
-A few resources to get you started if this is your first Flutter project:
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/a2a32c0d-df84-426f-b54d-751fe9f8c875" />
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/4434b8bc-aa61-4b8f-a3f5-ef6524ca8897" />
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/2a7db03e-2ab1-4fb7-a967-8176c8229219" />
+
+
+
