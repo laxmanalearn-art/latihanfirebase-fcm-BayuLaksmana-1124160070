@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "734978892305",
+    "project_id": "myprojectfirebase-18cda",
+    "storage_bucket": "myprojectfirebase-18cda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:734978892305:android:432b9f1aad88260d6d47b0",
+        "android_client_info": {
+          "package_name": "com.example.laksmana"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYpg2y8yedfE15AXJlCfLv0XVFgx13UPI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:734978892305:android:51d7fd4ccd80e5796d47b0",
+        "android_client_info": {
+          "package_name": "com.example.soal2_profil_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYpg2y8yedfE15AXJlCfLv0XVFgx13UPI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
