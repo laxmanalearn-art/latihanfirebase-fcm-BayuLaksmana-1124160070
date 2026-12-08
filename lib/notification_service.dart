@@ -77,13 +77,9 @@ class NotificationService {
       debugPrint('[FCM] TOKEN BARU: $newToken');
     });
 
-    // 4. Subscribe ke topic "kelas" (untuk kirim ke banyak device sekaligus)
-    await _messaging.subscribeToTopic('kelas');
+    // await _messaging.subscribeToTopic('kelas');
 
-    // 5. FOREGROUND: pesan masuk saat aplikasi sedang dibuka
     FirebaseMessaging.onMessage.listen(_showForegroundNotification);
-
-    // 6. BACKGROUND -> klik notifikasi -> aplikasi kembali terbuka
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       debugPrint('[FCM] Dibuka dari BACKGROUND');
       _openDetail(_messageToMap(message));

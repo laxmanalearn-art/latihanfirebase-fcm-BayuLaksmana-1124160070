@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:soal2_profil_app/fcm_token_card.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+
 import 'package:soal2_profil_app/widgets/info_tile.dart';
 import 'package:soal2_profil_app/models/profile.dart';
 
@@ -27,6 +28,52 @@ class _ProfilePageState extends State<ProfilePage> {
     github: 'laxmanalearn-art',
     photo: 'assets/images/profile.jpg',
   );
+
+  // Status subscription topic
+  bool _isTopicSubscribed = false;
+
+  // Fungsi Subscribe / Unsubscribe Topic
+  Future<void> _toggleTopicSubscription() async {
+    try {
+      if (_isTopicSubscribed) {
+        // Unsubscribe dari topic kelas
+        await FirebaseMessaging.instance.unsubscribeFromTopic('kelas');
+
+        if (!mounted) return;
+
+        setState(() {
+          _isTopicSubscribed = false;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Berhasil unsubscribe dari topic kelas'),
+          ),
+        );
+      } else {
+        // Subscribe ke topic kelas
+        await FirebaseMessaging.instance.subscribeToTopic('kelas');
+
+        if (!mounted) return;
+
+        setState(() {
+          _isTopicSubscribed = true;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Berhasil subscribe ke topic kelas')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal mengubah subscription: $e')),
+      );
+    }
+  }
+
+  // Membuka halaman Edit Profil
   Future<void> _openEditProfile() async {
     final updatedProfile = await Navigator.push<Profile>(
       context,
@@ -34,6 +81,7 @@ class _ProfilePageState extends State<ProfilePage> {
         builder: (context) => EditProfilePage(profile: profile),
       ),
     );
+
     if (!mounted) return;
 
     if (updatedProfile != null) {
@@ -47,22 +95,23 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Profil Mahasiswa'),
+        title: const Text('Profil Mahasiswa'),
         centerTitle: true,
         actions: [
           IconButton(
             onPressed: _openEditProfile,
-            icon: Icon(Icons.edit),
+            icon: const Icon(Icons.edit),
             tooltip: 'Edit Profil',
           ),
         ],
         backgroundColor: Colors.blue.shade700,
       ),
+
+      // DRAWER
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            // const FcmTokenCard(),
             const DrawerHeader(
               decoration: BoxDecoration(color: Colors.blue),
               child: Column(
@@ -89,6 +138,9 @@ class _ProfilePageState extends State<ProfilePage> {
                 ],
               ),
             ),
+
+            // Token FCM (opsional)
+            // const FcmTokenCard(),
             ListTile(
               leading: const Icon(Icons.person),
               title: const Text('Profil Saya'),
@@ -96,6 +148,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 Navigator.pop(context);
               },
             ),
+
             ListTile(
               leading: const Icon(Icons.info_outline),
               title: const Text('About Me'),
@@ -108,8 +161,31 @@ class _ProfilePageState extends State<ProfilePage> {
                 );
               },
             ),
+
             const Divider(),
 
+            // SUBSCRIBE / UNSUBSCRIBE TOPIC
+            ListTile(
+              leading: Icon(
+                _isTopicSubscribed
+                    ? Icons.notifications_active
+                    : Icons.notifications_off,
+                color: _isTopicSubscribed ? Colors.green : Colors.grey,
+              ),
+              title: Text(
+                _isTopicSubscribed ? 'Unsubscribe Topic' : 'Subscribe Topic',
+              ),
+              subtitle: Text(
+                _isTopicSubscribed
+                    ? 'Berlangganan topic: kelas'
+                    : 'Belum berlangganan topic: kelas',
+              ),
+              onTap: _toggleTopicSubscription,
+            ),
+
+            const Divider(),
+
+            // DARK MODE
             SwitchListTile(
               secondary: const Icon(Icons.dark_mode),
               title: const Text('Dark Mode'),
@@ -123,11 +199,15 @@ class _ProfilePageState extends State<ProfilePage> {
           ],
         ),
       ),
+
+      // FLOATING BUTTON
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _openEditProfile,
         icon: const Icon(Icons.edit),
         label: const Text('Edit Profil'),
       ),
+
+      // BODY PROFIL
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -141,18 +221,29 @@ class _ProfilePageState extends State<ProfilePage> {
                   backgroundColor: Colors.blue.shade100,
                   backgroundImage: AssetImage(profile.photo),
                 ),
+
                 const SizedBox(height: 16),
+
                 Text(
                   profile.nama,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
+
                 const SizedBox(height: 12),
+
                 Text('NIM : ${profile.nim}'),
                 Text('Prodi : ${profile.prodi}'),
                 Text('Kelas : ${profile.kelas}'),
-                SizedBox(height: 12),
+
+                const SizedBox(height: 12),
+
                 Text(profile.bio, textAlign: TextAlign.center),
+
                 const SizedBox(height: 20),
+
                 Card(
                   child: Column(
                     children: [
@@ -161,19 +252,24 @@ class _ProfilePageState extends State<ProfilePage> {
                         title: 'E-mail',
                         subtitle: profile.email,
                       ),
+
                       const Divider(height: 1),
+
                       InfoTile(
                         icon: Icons.phone,
                         title: 'Phone Number :',
                         subtitle: profile.phone,
                       ),
+
                       const Divider(height: 1),
+
                       InfoTile(
                         icon: Icons.code,
                         title: 'Github',
                         subtitle: profile.github,
                       ),
-                      SizedBox(height: 12),
+
+                      const SizedBox(height: 12),
                     ],
                   ),
                 ),
@@ -185,9 +281,3 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 }
-// class ProfilePage extends StatelessWidget {
-//   const ProfilePage({super.key});
-
-//   @override
-
-// }
