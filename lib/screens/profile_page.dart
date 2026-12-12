@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:soal2_profil_app/models/user_profile.dart';
 
 import 'package:soal2_profil_app/widgets/info_tile.dart';
 import 'package:soal2_profil_app/models/profile.dart';
@@ -10,7 +11,7 @@ import 'edit_profile_page.dart';
 class ProfilePage extends StatefulWidget {
   final ValueChanged<ThemeMode> onThemeChanged;
 
-  const ProfilePage({super.key, required this.onThemeChanged});
+  const ProfilePage({super.key, required this.onThemeChanged, required UserProfile profile});
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();

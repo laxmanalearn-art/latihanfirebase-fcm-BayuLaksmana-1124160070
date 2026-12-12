@@ -38,6 +38,8 @@ class NotificationService {
     importance: Importance.max,
   );
 
+  static get onForegroundMessage => null;
+
   static Future<void> init() async {
     // 1. Minta izin notifikasi (Android 13+ akan muncul dialog izin)
     final settings = await _messaging.requestPermission(
