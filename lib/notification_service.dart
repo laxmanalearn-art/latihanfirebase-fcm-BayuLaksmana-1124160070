@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -30,15 +31,25 @@ class NotificationService {
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
   static final FlutterLocalNotificationsPlugin _localNotif =
       FlutterLocalNotificationsPlugin();
-
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'high_importance_channel',
     'Notifikasi Penting',
     description: 'Channel untuk notifikasi dari Firebase Cloud Messaging',
     importance: Importance.max,
   );
+  // Menyediakan stream pesan FCM untuk digunakan oleh halaman lain.
+  static final StreamController<RemoteMessage> _foregroundController =
+      StreamController<RemoteMessage>.broadcast();
 
-  static get onForegroundMessage => null;
+  // Stream untuk mendengarkan notifikasi yang masuk saat aplikasi terbuka.
+  static Stream<RemoteMessage> get onForegroundMessage =>
+      _foregroundController.stream;
+
+  // Mengambil FCM Registration Token perangkat.
+  static Future<String?> getToken() async {
+    // ignore: deprecated_member_use
+    return await _messaging.getToken();
+  }
 
   static Future<void> init() async {
     // 1. Minta izin notifikasi (Android 13+ akan muncul dialog izin)
@@ -81,7 +92,13 @@ class NotificationService {
 
     // await _messaging.subscribeToTopic('kelas');
 
-    FirebaseMessaging.onMessage.listen(_showForegroundNotification);
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      // Kirim pesan ke halaman yang sedang mendengarkan stream.
+      _foregroundController.add(message);
+
+      // Tampilkan notifikasi lokal.
+      _showForegroundNotification(message);
+    });
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       debugPrint('[FCM] Dibuka dari BACKGROUND');
       _openDetail(_messageToMap(message));

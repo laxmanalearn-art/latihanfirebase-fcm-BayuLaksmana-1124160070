@@ -9,7 +9,6 @@ import 'package:soal2_profil_app/notification_service.dart';
 import 'package:soal2_profil_app/screens/inbox_screen.dart';
 import 'package:soal2_profil_app/screens/profile_screen.dart';
 
-
 /// Dashboard setelah login (pengganti UserInfoScreen di materi 7).
 ///
 /// Saat dibuka:

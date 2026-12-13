@@ -1,10 +1,13 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+
 import 'package:soal2_profil_app/firebase_options.dart';
 import 'package:soal2_profil_app/notification_service.dart';
-import 'screens/login_page.dart';
 
+import 'screens/login_page.dart';
+import 'screens/dashboard_screen.dart';
 
 // Handler untuk menerima pesan ketika aplikasi berada di background.
 @pragma('vm:entry-point')
@@ -17,16 +20,13 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Inisialisasi Firebase.
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // Registrasi background message handler.
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-  runApp(const MyApp());
-
-  // Inisialisasi layanan notifikasi setelah aplikasi dijalankan.
   await NotificationService.init();
+
+  runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
@@ -51,6 +51,7 @@ class _MyAppState extends State<MyApp> {
       navigatorKey: navigatorKey,
       title: 'Profil Mahasiswa',
       debugShowCheckedModeBanner: false,
+
       theme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.light,
@@ -59,6 +60,7 @@ class _MyAppState extends State<MyApp> {
           brightness: Brightness.light,
         ),
       ),
+
       darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
@@ -67,8 +69,27 @@ class _MyAppState extends State<MyApp> {
           brightness: Brightness.dark,
         ),
       ),
+
       themeMode: _themeMode,
-      home: LoginPage(onThemeChanged: _changeTheme),
+
+      home: StreamBuilder<User?>(
+        stream: FirebaseAuth.instance.authStateChanges(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final user = snapshot.data;
+
+          if (user != null) {
+            return DashboardScreen(user: user);
+          }
+
+          return LoginPage(onThemeChanged: _changeTheme);
+        },
+      ),
     );
   }
 }
