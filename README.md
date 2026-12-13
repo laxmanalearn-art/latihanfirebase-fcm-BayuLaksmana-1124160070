@@ -10,4 +10,3 @@ Kelas : TI SE SH 24
 <img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/55b5b6c1-fb7d-4bf8-9fa4-27a4ecb6b488" />
 <img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/e2d870e0-6cfc-4c4b-95b2-ccb0c8c99fa8" />
 <img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/3ead846d-efe3-4c02-bded-ef1ca9fcb852" />
-
