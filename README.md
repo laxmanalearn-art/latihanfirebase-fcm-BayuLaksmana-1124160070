@@ -1,19 +1,12 @@
-# Latihan FCM Firebase
-
+Pertemuan 11
 Nama : Bayu Laksmana
-kelas : TI SE SH 24
 Nim : 1124160070
+Kelas : TI SE SH 24
+<img width="600" height="300" alt="Screenshot 2026-12-12 230754" src="https://github.com/user-attachments/assets/5212c4ef-bc5d-4a76-94a7-a37dcc006d95" />
 
-<img width="360" height="750" alt="image" src="https://github.com/user-attachments/assets/7321d8f4-e87a-42ec-bdd4-325a3835eb05" />
-
-<img width="360" height="750" alt="image" src="https://github.com/user-attachments/assets/79528509-688e-4a72-a84c-52d6b3993ef9" />
-
-<img width="360" height="750" alt="image" src="https://github.com/user-attachments/assets/a2a32c0d-df84-426f-b54d-751fe9f8c875" />
-
-<img width="360" height="750" alt="image" src="https://github.com/user-attachments/assets/4434b8bc-aa61-4b8f-a3f5-ef6524ca8897" />
-
-
-<img width="360" height="750" alt="image" src="https://github.com/user-attachments/assets/2a7db03e-2ab1-4fb7-a967-8176c8229219" />
-
-
-
+<img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/83ec7b1c-2c16-4714-978f-1df91382258a" />
+<img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/48cf83bf-3e5b-4ac2-a052-b67f34256135" />
+<img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/dcae4f6f-edaa-47bb-a789-f41e6b79a2f3" />
+<img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/55b5b6c1-fb7d-4bf8-9fa4-27a4ecb6b488" />
+<img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/e2d870e0-6cfc-4c4b-95b2-ccb0c8c99fa8" />
+<img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/3ead846d-efe3-4c02-bded-ef1ca9fcb852" />
